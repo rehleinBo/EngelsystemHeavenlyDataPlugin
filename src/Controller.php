@@ -15,8 +15,6 @@ class Controller extends ApiController
     // This plugin uses its own permission checks
     public array $permissions = [];
 
-    const pageSize = 5;
-
     private function checkAuth(Request $request): void
     {
         $secret = $request->getHeaderLine('X-Heavenly-Data-Key');
@@ -29,13 +27,18 @@ class Controller extends ApiController
     public function userInfoList(Request $request): Response
     {
         $this->checkAuth($request);
+        $pageSize = config('heavenly-data-page-size', 100);
+        if (!is_int($pageSize)) {
+            $pageSize = 100;
+        }
+        $pageSize = abs($pageSize);
 
         $paginatedData = User::join('users_state', 'users_state.user_id', 'users.id')
             ->where('users_state.user_info', '!=', "")
             ->whereNotNull('users_state.user_info')
             ->orderBy('users.id')
             ->with('state')
-            ->simplePaginate(self::pageSize)
+            ->simplePaginate($pageSize)
             ->through(function ($user) {
                 return [
                     'id' => $user->id,
