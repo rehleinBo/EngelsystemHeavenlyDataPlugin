@@ -1,0 +1,33 @@
+{
+  "type": "engelsystem-plugin",
+  "name": "heavenly/data",
+  "description": "This is a plugin which provides API endpoint specificly for heavenly data",
+  "version": "0.0.1-beta-gamma",
+  "license": "BSD-3-Clause",
+  "homepage": "https://engelsystem.de",
+  "authors": [
+    {
+      "name": "Rehlein",
+      "email": "ticket@c3heaven.de"
+    }
+  ],
+  "extra": {
+    "config_options": {
+      "system": {
+        "config": {
+          "heavenly-data-api-key": {
+            "type": "password"
+          }
+        }
+      }
+    },
+    "routes": {
+      "/heavenly-api/data/userinfo": "HeavenlyData\\Controller@userInfoList"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "HeavenlyData\\": "src/"
+    }
+  }
+}
